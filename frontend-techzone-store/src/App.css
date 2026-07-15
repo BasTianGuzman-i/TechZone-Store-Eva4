@@ -1,0 +1,35 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.contenido {
+  flex: 1;
+}
+
+.cargando {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+}
+
+.alerta {
+  margin: 16px 24px 0 24px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.alerta-exito {
+  background-color: #f0f0f0;
+  color: var(--inacap-negro);
+  border: 1px solid var(--inacap-negro-suave);
+}
+
+.alerta-error {
+  background-color: #fdeceb;
+  color: var(--inacap-rojo-oscuro);
+  border: 1px solid var(--inacap-rojo);
+}

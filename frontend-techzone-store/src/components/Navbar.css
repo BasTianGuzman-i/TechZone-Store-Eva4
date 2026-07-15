@@ -1,0 +1,43 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--inacap-negro);
+  color: #ffffff;
+  padding: 16px 24px;
+  border-bottom: 4px solid var(--inacap-rojo);
+}
+
+.navbar-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-logo {
+  font-size: 28px;
+}
+
+.navbar-titulo {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.navbar-logo-institucional {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+}

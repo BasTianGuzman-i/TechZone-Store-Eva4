@@ -1,0 +1,95 @@
+.formulario-producto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  background-color: #ffffff;
+  border: 1px solid var(--inacap-gris-borde);
+  border-left: 5px solid var(--inacap-negro);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 24px;
+}
+
+.formulario-producto h2 {
+  flex-basis: 100%;
+  margin: 0 0 8px 0;
+  color: var(--inacap-negro);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--inacap-texto);
+}
+
+.campo input {
+  padding: 8px 10px;
+  border: 1px solid var(--inacap-gris-borde);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--inacap-rojo);
+  box-shadow: 0 0 0 2px rgba(226, 0, 26, 0.2);
+}
+
+.errores {
+  flex-basis: 100%;
+  background-color: #fdeceb;
+  color: var(--inacap-rojo-oscuro);
+  border: 1px solid var(--inacap-rojo);
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin: 0;
+}
+
+.botones {
+  flex-basis: 100%;
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-guardar {
+  background-color: var(--inacap-negro);
+  color: white;
+}
+
+.btn-guardar:hover {
+  background-color: var(--inacap-rojo);
+}
+
+.btn-cancelar {
+  background-color: #ffffff;
+  color: var(--inacap-rojo);
+  border: 1px solid var(--inacap-rojo);
+}
+
+.btn-cancelar:hover {
+  background-color: var(--inacap-rojo);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .formulario-producto {
+    flex-direction: column;
+    margin: 16px;
+  }
+}

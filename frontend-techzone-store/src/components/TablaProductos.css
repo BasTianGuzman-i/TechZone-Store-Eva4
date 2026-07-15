@@ -1,0 +1,61 @@
+.tabla-container {
+  overflow-x: auto;
+  margin: 0 24px 24px 24px;
+}
+
+.tabla-productos {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  min-width: 600px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tabla-productos th,
+.tabla-productos td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--inacap-gris-borde);
+}
+
+.tabla-productos th {
+  background-color: var(--inacap-negro);
+  color: white;
+  font-size: 14px;
+}
+
+.tabla-productos tbody tr:hover {
+  background-color: var(--inacap-gris-claro);
+}
+
+.sin-datos {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+}
+
+.btn-accion {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+
+.btn-editar {
+  background-color: var(--inacap-negro-suave);
+}
+
+.btn-editar:hover {
+  background-color: var(--inacap-negro);
+}
+
+.btn-eliminar {
+  background-color: var(--inacap-rojo);
+}
+
+.btn-eliminar:hover {
+  background-color: var(--inacap-rojo-oscuro);
+}

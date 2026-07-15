@@ -1,0 +1,21 @@
+:root {
+  /* Paleta institucional INACAP: rojo y negro */
+  --inacap-negro: #1a1a1a;
+  --inacap-negro-suave: #2b2b2b;
+  --inacap-rojo: #e2001a;
+  --inacap-rojo-oscuro: #a3000f;
+  --inacap-gris-claro: #f2f2f2;
+  --inacap-gris-borde: #dcdcdc;
+  --inacap-texto: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--inacap-gris-claro);
+  color: var(--inacap-texto);
+}
