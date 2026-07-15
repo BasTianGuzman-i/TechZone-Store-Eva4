@@ -5,6 +5,7 @@ import TablaProductos from "./components/TablaProductos";
 import Footer from "./components/Footer";
 import {
   getProductos,
+  getProductoPorId,
   crearProducto,
   actualizarProducto,
   eliminarProducto,
@@ -12,6 +13,9 @@ import {
 import "./App.css";
 
 function App() {
+  const [busquedaId, setBusquedaId] = useState("");
+  const [productosMostrados, setProductosMostrados] = useState([]);
+  const [buscando, setBuscando] = useState(false);
   const [productos, setProductos] = useState([]);
   const [productoEditar, setProductoEditar] = useState(null);
   const [mensaje, setMensaje] = useState(null);
@@ -22,16 +26,17 @@ function App() {
   }, []);
 
   const cargarProductos = async () => {
-    try {
-      setCargando(true);
-      const respuesta = await getProductos();
-      setProductos(respuesta.data);
-    } catch (error) {
-      mostrarMensaje("error", "No se pudo conectar con el servidor backend.");
-    } finally {
-      setCargando(false);
-    }
-  };
+  try {
+    setCargando(true);
+    const respuesta = await getProductos();
+    setProductos(respuesta.data);
+    setProductosMostrados(respuesta.data); // <-- agregar esta línea
+  } catch (error) {
+    mostrarMensaje("error", "No se pudo conectar con el servidor backend.");
+  } finally {
+    setCargando(false);
+  }
+};
 
   const mostrarMensaje = (tipo, texto) => {
     setMensaje({ tipo, texto });
@@ -71,6 +76,27 @@ function App() {
       mostrarMensaje("error", obtenerMensajeError(error));
     }
   };
+  const handleBuscarPorId = async () => {
+  if (!busquedaId.trim()) {
+    mostrarMensaje("error", "Ingresa un ID para buscar.");
+    return;
+  }
+
+  try {
+    setBuscando(true);
+    const respuesta = await getProductoPorId(busquedaId.trim());
+    setProductosMostrados([respuesta.data]);
+  } catch (error) {
+    setProductosMostrados([]);
+    mostrarMensaje("error", `No se encontró un producto con ID ${busquedaId}.`);
+  }
+};
+
+const handleMostrarTodos = () => {
+  setBusquedaId("");
+  setBuscando(false);
+  setProductosMostrados(productos);
+};
 
   const obtenerMensajeError = (error) => {
     if (error.response && error.response.data && error.response.data.mensaje) {
@@ -79,7 +105,7 @@ function App() {
     return "Ocurrió un error al comunicarse con el servidor.";
   };
 
-  return (
+return (
     <div className="app">
       <Navbar titulo="TechZone-Store" />
 
@@ -92,18 +118,40 @@ function App() {
         onCancelar={() => setProductoEditar(null)}
       />
 
+      <div className="buscador-id">
+        <input
+          type="text"
+          placeholder="Buscar por ID..."
+          value={busquedaId}
+          onChange={(e) => setBusquedaId(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleBuscarPorId();
+            }
+         }}
+      />
+        <button onClick={handleBuscarPorId} className="btn btn-guardar">
+          Buscar
+        </button>
+        {buscando && (
+          <button onClick={handleMostrarTodos} className="btn btn-cancelar">
+            Mostrar todos
+          </button>
+        )}
+      </div>
+
       <main className="contenido">
         {cargando ? (
           <p className="cargando">Cargando productos...</p>
         ) : (
           <TablaProductos
-            productos={productos}
+            productos={productosMostrados}
             onEditar={setProductoEditar}
             onEliminar={handleEliminar}
           />
         )}
       </main>
-
+      
       <Footer nombreEstudiante="Bastian Alfredo Guzman Castillo" />
     </div>
   );

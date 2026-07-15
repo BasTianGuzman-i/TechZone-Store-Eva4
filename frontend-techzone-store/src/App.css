@@ -33,3 +33,19 @@
   color: var(--inacap-rojo-oscuro);
   border: 1px solid var(--inacap-rojo);
 }
+
+.buscador-id {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 24px 16px 24px;
+  flex-wrap: wrap;
+}
+
+.buscador-id input {
+  padding: 8px 10px;
+  border: 1px solid var(--inacap-gris-borde);
+  border-radius: 6px;
+  font-size: 14px;
+  flex: 1 1 200px;
+}

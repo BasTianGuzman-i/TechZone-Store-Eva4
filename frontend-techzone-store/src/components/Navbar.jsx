@@ -9,7 +9,7 @@ function Navbar({ titulo }) {
         <h1 className="navbar-titulo">{titulo}</h1>
       </div>
       <img
-        src="public/logo-inacap.png"
+        src="/logo-inacap.png"
         alt="Logo INACAP Valparaíso"
         className="navbar-logo-institucional"
       />
